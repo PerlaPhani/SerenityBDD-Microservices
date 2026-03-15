@@ -138,9 +138,11 @@
                     <includes>
                         <include>**/CucumberTestSuite.java</include>
                     </includes>
-                    <!-- Enable Byte Buddy experimental mode for Java 25+ compatibility -->
-                    <!-- Set http.agent to avoid API TLS-fingerprint-based rate limiting -->
-                    <argLine>-Dnet.bytebuddy.experimental=true -Dhttp.agent=curl/8.7.1</argLine>
+                    <argLine>-Dnet.bytebuddy.experimental=true</argLine>
+                    <!-- Forward API key from env var or -D flag into the forked JVM -->
+                    <systemPropertyVariables>
+                        <RESTFUL_API_KEY>${RESTFUL_API_KEY}</RESTFUL_API_KEY>
+                    </systemPropertyVariables>
                 </configuration>
                 <executions>
                     <execution>

@@ -24,3 +24,7 @@ Thumbs.db
 
 # Maven Wrapper downloaded jar
 .mvn/wrapper/maven-wrapper.jar
+
+# Local secrets — never commit API keys
+.env
+*.local.conf

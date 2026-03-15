@@ -1,8 +1,6 @@
 package com.restfulapi.actions;
 
 import com.restfulapi.models.ObjectRequest;
-import io.restassured.RestAssured;
-import io.restassured.config.SSLConfig;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 import net.serenitybdd.rest.SerenityRest;
@@ -23,18 +21,30 @@ public class ObjectApiActions {
     private static final String USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36";
 
     /**
-     * Creates a base request specification with common headers and SSL config applied.
-     * Centralises configuration to avoid duplication across methods.
-     * Uses relaxed HTTPS validation to handle Cloudflare SSL certificates.
+     * Reads the API key from the RESTFUL_API_KEY system property (set via -DRESTFUL_API_KEY=...)
+     * or falls back to the environment variable of the same name.
+     * Returns null if neither is set, in which case requests are sent unauthenticated.
+     */
+    private static final String API_KEY = System.getProperty("RESTFUL_API_KEY") != null
+            ? System.getProperty("RESTFUL_API_KEY")
+            : System.getenv("RESTFUL_API_KEY");
+
+    /**
+     * Creates a base request specification with common headers applied.
+     * Attaches the API key header when the RESTFUL_API_KEY environment variable is set,
+     * allowing authenticated requests with higher rate limits.
      *
      * @return a pre-configured RequestSpecification
      */
     private RequestSpecification baseRequest() {
-        return SerenityRest.given()
-                .config(RestAssured.config()
-                        .sslConfig(SSLConfig.sslConfig().relaxedHTTPSValidation()))
+        System.out.println("[DEBUG] API_KEY = " + API_KEY);
+        RequestSpecification spec = SerenityRest.given()
                 .header("User-Agent", USER_AGENT)
                 .header("Accept", "application/json");
+        if (API_KEY != null && !API_KEY.isBlank()) {
+            spec = spec.header("x-api-key", API_KEY);
+        }
+        return spec;
     }
 
     /**
@@ -48,9 +58,11 @@ public class ObjectApiActions {
         return baseRequest()
                 .contentType("application/json")
                 .body(request)
+                .log().all()
                 .when()
                 .post(BASE_URL);
     }
+    
 
     /**
      * Sends a GET request to retrieve a single object by its unique ID.

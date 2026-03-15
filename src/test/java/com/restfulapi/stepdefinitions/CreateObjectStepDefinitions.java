@@ -64,6 +64,8 @@ public class CreateObjectStepDefinitions {
         Response response = apiActions.createObject(ctx.buildRequest());
         ctx.setLastResponse(response);
 
+        System.out.println("[DEBUG] POST status: " + response.statusCode() + " | body: " + response.body().asString());
+
         // Track the created object ID for chaining and cleanup
         String id = response.jsonPath().getString("id");
         ctx.trackCreatedId(id);
