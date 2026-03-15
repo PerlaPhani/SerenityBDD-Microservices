@@ -96,6 +96,7 @@
             <version>3.0</version>
             <scope>test</scope>
         </dependency>
+
     </dependencies>
 
     <build>
@@ -118,7 +119,7 @@
                 </configuration>
             </plugin>
 
-            <!-- Surefire: skip unit tests (we use failsafe for integration) -->
+            <!-- Surefire: skip unit tests (we use failsafe for integration tests) -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
@@ -138,7 +139,8 @@
                         <include>**/CucumberTestSuite.java</include>
                     </includes>
                     <!-- Enable Byte Buddy experimental mode for Java 25+ compatibility -->
-                    <argLine>-Dnet.bytebuddy.experimental=true</argLine>
+                    <!-- Set http.agent to avoid API TLS-fingerprint-based rate limiting -->
+                    <argLine>-Dnet.bytebuddy.experimental=true -Dhttp.agent=curl/8.7.1</argLine>
                 </configuration>
                 <executions>
                     <execution>

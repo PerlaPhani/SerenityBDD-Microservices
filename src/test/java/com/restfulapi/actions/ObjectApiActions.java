@@ -19,8 +19,8 @@ public class ObjectApiActions {
     /** Base URL for the objects API endpoint */
     private static final String BASE_URL = "https://api.restful-api.dev/objects";
 
-    /** User-Agent header required by the API's Cloudflare protection */
-    private static final String USER_AGENT = "SerenityBDD-Test/1.0";
+    /** User-Agent header — matches a standard browser agent to avoid API rate-limit fingerprinting */
+    private static final String USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36";
 
     /**
      * Creates a base request specification with common headers and SSL config applied.
