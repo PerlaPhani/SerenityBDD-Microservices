@@ -1,0 +1,26 @@
+# Build output
+/target/
+
+# IDE - IntelliJ IDEA
+/.idea/
+*.iml
+*.iws
+*.ipr
+
+# IDE - VSCode
+/.vscode/
+
+# IDE - Eclipse
+/.settings/
+.classpath
+.project
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Lombok
+.lombok/
+
+# Maven Wrapper downloaded jar
+.mvn/wrapper/maven-wrapper.jar
